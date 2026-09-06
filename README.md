@@ -1,10 +1,15 @@
-# realuptime: check monitor status
+# RealUptime Monitor: check monitor status
 
 A composite GitHub Action that checks one or more of your
-[realuptime](https://realuptime.io) monitors and fails the workflow (or just
-reports outputs) based on their current status. It calls the same public REST
-API documented at [realuptime.io/docs/api](https://realuptime.io/docs/api) --
-no extra service, no polling infrastructure to run yourself.
+[RealUptime Monitor](https://realuptime.io/monitor) monitors and fails the
+workflow (or just reports outputs) based on their current status. It calls the
+same public REST API documented at
+[realuptime.io/docs/api](https://realuptime.io/docs/api), so there is no extra
+service and no polling infrastructure to run yourself.
+
+RealUptime also makes [Status](https://realuptime.io/status) for public status
+pages, [Errors](https://realuptime.io/errors) for error tracking, and
+[Outages](https://realuptime.io/outages), free public Is X down pages.
 
 Requires a Growth or Scale plan API key. The REST API and MCP server are paid
 features; see [realuptime.io/pricing](https://realuptime.io/pricing).
@@ -81,7 +86,7 @@ Set `fail-on: ""` to never fail the step, and read the `all_operational` /
 
 | Input | Required | Default | Description |
 |---|---|---|---|
-| `api-key` | yes | | A realuptime API key, Growth or Scale plan. `read` scope is enough (this action never mutates anything). Store as a secret, never inline. |
+| `api-key` | yes | | A RealUptime API key, Growth or Scale plan. `read` scope is enough (this action never mutates anything). Store as a secret, never inline. |
 | `check-ids` | yes | | One or more monitor ids, comma- or newline-separated. |
 | `fail-on` | no | `down,degraded` | Comma-separated statuses that fail the step: `operational`, `degraded`, `down`, `stale`, `unknown`. Pass `""` to never fail and only report outputs. |
 | `base-url` | no | `https://realuptime.io/api/v1` | Override for testing against a non-production instance. |
