@@ -11,8 +11,8 @@ branding:
 inputs:
   api-key:
     description: >-
-      A realuptime API key (Growth or Scale plan, "read" scope is
-      sufficient). Pass via a repository or organization secret, never a
+      A RealUptime API key from any plan, including Free ("read" scope
+      is sufficient). Pass via a repository or organization secret, never a
       literal value in the workflow file.
     required: true
   check-ids:

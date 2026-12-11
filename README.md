@@ -1,18 +1,20 @@
-# RealUptime Monitor: check monitor status
+# RealUptime: check monitor status
 
 A composite GitHub Action that checks one or more of your
-[RealUptime Monitor](https://realuptime.io/monitor) monitors and fails the
+[RealUptime](https://realuptime.io) monitors and fails the
 workflow (or just reports outputs) based on their current status. It calls the
 same public REST API documented at
 [realuptime.io/docs/api](https://realuptime.io/docs/api), so there is no extra
 service and no polling infrastructure to run yourself.
 
-RealUptime also makes [Status](https://realuptime.io/status) for public status
-pages, [Errors](https://realuptime.io/errors) for error tracking, and
-[Outages](https://realuptime.io/outages), free public Is X down pages.
+Works on every RealUptime plan, including Free. Store a read-only RealUptime
+API key as a GitHub Actions secret. Plans are Free, Pro and Business; see
+[realuptime.io/pricing](https://realuptime.io/pricing).
 
-Requires a Growth or Scale plan API key. The REST API and MCP server are paid
-features; see [realuptime.io/pricing](https://realuptime.io/pricing).
+Every plan includes [Monitoring](https://realuptime.io/monitor), with public
+[status pages](https://realuptime.io/status), and
+[Errors](https://realuptime.io/errors) for error tracking.
+[Outages](https://realuptime.io/outages) is a free public outage tracker.
 
 This repository is a read-only publish surface and its history is rewritten
 on release. For questions or problems, use the docs at
@@ -86,7 +88,7 @@ Set `fail-on: ""` to never fail the step, and read the `all_operational` /
 
 | Input | Required | Default | Description |
 |---|---|---|---|
-| `api-key` | yes | | A RealUptime API key, Growth or Scale plan. `read` scope is enough (this action never mutates anything). Store as a secret, never inline. |
+| `api-key` | yes | | A read-only RealUptime API key, from any plan including Free. `read` scope is enough (this action never changes anything). Store as a secret, never inline. |
 | `check-ids` | yes | | One or more monitor ids, comma- or newline-separated. |
 | `fail-on` | no | `down,degraded` | Comma-separated statuses that fail the step: `operational`, `degraded`, `down`, `stale`, `unknown`. Pass `""` to never fail and only report outputs. |
 | `base-url` | no | `https://realuptime.io/api/v1` | Override for testing against a non-production instance. |
@@ -106,7 +108,7 @@ Set `fail-on: ""` to never fail the step, and read the `all_operational` /
 | `operational` | No fresh region reports down. |
 | `degraded` | Some fresh regions report down, or full down-coverage isn't confirmed yet. |
 | `down` | All of the monitor's selected regions are fresh and reporting down. |
-| `stale` | Every region has reported at least once, but none recently (over 3 minutes old). |
+| `stale` | Every region has reported at least once, but none within two of the monitor's own intervals, never under 3 minutes. |
 | `unknown` | No region has ever reported for this monitor. |
 
 `stale` and `unknown` are excluded from the default `fail-on` list because
@@ -115,7 +117,8 @@ they mean "we don't have fresh data," not a confirmed outage.
 ## Rate limits and scope
 
 One `GET /checks/:id` request per `check-ids` entry per run, against a
-120/minute read budget per API key. A `read`-scope API key is sufficient
+budget of 120 reads a minute per API key on Pro and Business, or 60 requests a
+minute across the account on Free. A `read`-scope API key is sufficient
 and recommended, since this action never creates, updates, or deletes a
 monitor.
 
