@@ -16,6 +16,8 @@ Every plan includes [Monitoring](https://realuptime.io/monitor), with public
 [Errors](https://realuptime.io/errors) for error tracking.
 [Outages](https://realuptime.io/outages) is a free public outage tracker.
 
+RealUptime is a GitHub Technology Partner.
+
 This repository is a read-only publish surface and its history is rewritten
 on release. For questions or problems, use the docs at
 [realuptime.io/docs/github-action](https://realuptime.io/docs/github-action)
